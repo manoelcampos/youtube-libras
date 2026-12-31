@@ -22,13 +22,24 @@ function loadYouTubeApi() {
 
 async function showVideo(videoId) {
   await loadYouTubeApi();
-  player?.destroy();
   await new Promise((resolve) => {
     player = new YT.Player($("player").appendChild(document.createElement("div")), {
       videoId,
       events: { onReady: resolve },
     });
   });
+}
+
+// The video only shows up after the avatar is ready: playing it earlier makes the page lag.
+async function showVideoAfterAvatar(videoId) {
+  player?.destroy();
+  $("loading").hidden = false;
+  try {
+    await (avatarReady ??= loadAvatar());
+    await showVideo(videoId);
+  } finally {
+    $("loading").hidden = true;
+  }
 }
 
 async function fetchPhrases(videoId) {
@@ -63,10 +74,8 @@ async function load(videoId) {
   clearInterval(timer);
   $("phrase").textContent = "";
   showStatus("Obtendo o texto do vídeo. Sem legendas, a transcrição do áudio pode levar minutos…");
-  const [{ source, phrases }] = await Promise.all([fetchPhrases(videoId), showVideo(videoId)]);
+  const [{ source, phrases }] = await Promise.all([fetchPhrases(videoId), showVideoAfterAvatar(videoId)]);
   if (!phrases.length) throw new Error("O vídeo não tem fala para traduzir.");
-  showStatus("Carregando o intérprete virtual…");
-  await (avatarReady ??= loadAvatar());
   avatar.stop();
   startSync(phrases);
   showStatus(`Pronto (${source}). Dê play no vídeo.`);

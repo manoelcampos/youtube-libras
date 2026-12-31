@@ -9,6 +9,8 @@
     form { display: flex; gap: .5rem; }
     #url { flex: 1; }
     #player iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; margin-top: 1rem; }
+    #loading { display: grid; place-items: center; aspect-ratio: 16 / 9; margin-top: 1rem; background: #000; color: #fff; font-size: 1.5rem; }
+    #loading[hidden] { display: none; }
     #phrase { font-size: 1.25rem; }
   </style>
 </head>
@@ -16,7 +18,7 @@
   <h1>YouTube em Libras</h1>
   <form id="form">
     <label for="url">Vídeo</label>
-    <input id="url" required placeholder="https://www.youtube.com/watch?v=…">
+    <input id="url" required placeholder="https://www.youtube.com/watch?v=…" value="https://www.youtube.com/watch?v=gFVc1uE5X3w">
     <button id="submit">Carregar</button>
   </form>
   <p>
@@ -28,6 +30,7 @@
     </select>
   </p>
   <p id="status" role="status"></p>
+  <div id="loading" hidden>Carregando VLibras…</div>
   <div id="player"></div>
   <p id="phrase"></p>
   <script type="module" src="app.js"></script>
