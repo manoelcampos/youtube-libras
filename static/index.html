@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube em Libras</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 1rem; max-width: min(800px, calc(100vw - 420px)); min-width: 320px; }
+    form { display: flex; gap: .5rem; }
+    #url { flex: 1; }
+    #player iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; margin-top: 1rem; }
+    #phrase { font-size: 1.25rem; }
+  </style>
+</head>
+<body>
+  <h1>YouTube em Libras</h1>
+  <form id="form">
+    <label for="url">Vídeo</label>
+    <input id="url" required placeholder="https://www.youtube.com/watch?v=…">
+    <button id="submit">Carregar</button>
+  </form>
+  <p>
+    <label for="speed">Velocidade do intérprete</label>
+    <select id="speed">
+      <option value="1">1x</option>
+      <option value="1.5" selected>1,5x</option>
+      <option value="2">2x</option>
+    </select>
+  </p>
+  <p id="status" role="status"></p>
+  <div id="player"></div>
+  <p id="phrase"></p>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
