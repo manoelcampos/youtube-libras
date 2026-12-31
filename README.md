@@ -9,13 +9,19 @@ Abra o endereço, cole a URL do vídeo, clique em **Carregar** e dê play.
 
 ```sh
 uv run server.py      # http://localhost:8000
-node --test && uv run python -m unittest discover -s tests -t .
 ```
 
 - **Texto:** legendas do YouTube em português (ou traduzidas). Sem legendas, o `yt-dlp` baixa o áudio e o
   `faster-whisper` transcreve (modelo `small`; mude com `WHISPER_MODEL=medium`). O FFmpeg já vem embutido.
 - **Sincronismo:** o intérprete sinaliza uma frase por vez; se ele se atrasar, o vídeo pausa até ele terminar.
   Por isso, assistir pode levar cerca do dobro da duração do vídeo.
+
+## Testes
+
+```sh
+node --test
+uv run python -m unittest discover -s tests -t .
+```
 
 ## Limites
 
